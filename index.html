@@ -28,6 +28,8 @@
 
   .cat-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
   .cat-tab { padding: 8px 18px; border-radius: 20px; font-size: 14px; font-weight: 700; cursor: pointer; border: 2px solid var(--border); background: #fff; color: var(--muted); transition: all .18s; }
+  .cat-tab.hot { border-color:#e74c3c; color:#e74c3c; background:#fff5f5; }
+  .cat-tab.hot.active, .cat-tab.hot:hover { background:#e74c3c; color:#fff; border-color:#e74c3c; }
   .cat-tab.active, .cat-tab:hover { border-color: var(--accent); color: var(--accent); background: #fff8f2; }
 
   .product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 32px; }
@@ -133,11 +135,26 @@
 </div>
 
 
+<div class="ship-strip">
+  <div class="ship-item"><div class="ship-ic">🚚</div><div><b>下單後隔天出貨</b><small>工作日・現貨商品</small></div></div>
+  <div class="ship-item"><div class="ship-ic">🏪</div><div><b>超商取貨付款</b><small>7-11・全家・萊爾富｜運費 NT$60</small></div></div>
+  <div class="ship-item"><div class="ship-ic">📮</div><div><b>郵局掛號寄送</b><small>寄到府｜運費 NT$70</small></div></div>
+</div>
+<style>
+.ship-strip{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 12px 0;}
+.ship-item{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #f6c99a;border-radius:10px;padding:10px 12px;}
+.ship-ic{font-size:24px;line-height:1;}
+.ship-item b{display:block;font-size:15px;color:#2c3e50;}
+.ship-item small{display:block;font-size:12px;color:#718096;margin-top:2px;}
+@media(max-width:600px){.ship-strip{grid-template-columns:1fr;gap:6px;}.ship-item{padding:8px 12px;}}
+</style>
+
 <div class="container">
 <div id="shop-section">
   <div class="section-title">選擇商品</div>
   <div class="cat-tabs">
     <div class="cat-tab active" onclick="filterCat('all',this)">全部</div>
+    <div class="cat-tab hot" id="tab-hot" onclick="filterCat('hot',this)">🔥 熱賣活動接頭</div>
     <div class="cat-tab" onclick="filterCat('025',this)">4分 (1/2")</div>
     <div class="cat-tab" onclick="filterCat('050',this)">6分 (3/4")</div>
     <div class="cat-tab" onclick="filterCat('100',this)">1吋</div>
@@ -389,7 +406,7 @@ function filterCat(cat, el) {
 
 function renderProducts(cat) {
   const grid = document.getElementById('productGrid');
-  const items = cat === 'all' ? PRODUCTS : PRODUCTS.filter(p => p.cat === cat);
+  const items = cat === 'all' ? PRODUCTS : cat === 'hot' ? PRODUCTS.filter(p => p.name.includes('活動')) : PRODUCTS.filter(p => p.cat === cat);
   grid.innerHTML = items.map(p => {
     const imgSrc = IMGS[p.img] || '';
     const priceHtml = p.price === 0
@@ -589,10 +606,10 @@ async function submitOrder(){
       ?`請加 LINE <strong>@qshp</strong>，確認庫存後我們會傳送 LINE Pay 付款連結給您。`
       :`請加 LINE <strong>@qshp</strong>，確認庫存後我們會提供匯款帳號給您。`);
   const shipDesc=isCod
-    ?'確認庫存後 1–2 個工作天出貨至您指定的超商門市，取貨時付款。'
+    ?'確認庫存後隔天（工作日）出貨至您指定的超商門市，取貨時付款。'
     :(selectedShipping.id==='711'
-      ?'付款後 1–2 個工作天出貨至您指定的超商門市（7-11 / 全家 / 萊爾富）。'
-      :'付款後 1–2 個工作天以掛號郵件寄出，並提供追蹤碼。');
+      ?'付款後隔天（工作日）出貨至您指定的超商門市（7-11 / 全家 / 萊爾富）。'
+      :'付款後隔天（工作日）以掛號郵件寄出，並提供追蹤碼。');
   document.getElementById('successDetail').innerHTML=
     `感謝 <strong>${name}</strong> 的訂購！<br><br>💳 ${payDesc}<br><br>🚚 ${shipDesc}<br><br>
     <a href="https://line.me/R/ti/p/@qshp" target="_blank"
@@ -631,7 +648,7 @@ document.querySelectorAll('.banner-dot').forEach(dot => {
 });
 setInterval(() => { showBanner((bannerIdx+1) % bannerCount); }, 4000);
 
-renderProducts('all');
+if(new URLSearchParams(location.search).get('cat')==='hot'){filterCat('hot',document.getElementById('tab-hot'));}else{renderProducts('all');}
 </script>
 </body>
 </html>
