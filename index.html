@@ -111,6 +111,22 @@
   }
   .option-card.disabled {opacity:.5;cursor:not-allowed;background:#f1f3f5;}
 </style>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1343242420836355');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <header>
@@ -266,6 +282,53 @@
 </div>
 </div>
 
+<footer class="site-footer">
+  <div class="ft-inner">
+    <div class="ft-col">
+      <div class="ft-title">全勝熱泵節能科技有限公司</div>
+      <div class="ft-tag">10 年以上熱泵安裝經驗｜網站管件皆為我們施工實際使用的同款</div>
+      <ul class="ft-list">
+        <li>統一編號：42585589</li>
+        <li>門市地址：新竹縣湖口鄉中山路三段464號1樓<br><small>（展示門市，來店請先預約）</small></li>
+        <li>電話：<a href="tel:035991725">03-5991725</a>／<a href="tel:0800078880">0800-078-880</a></li>
+        <li>LINE：<a href="https://line.me/R/ti/p/@qshp" target="_blank">@qshp</a></li>
+        <li>營業時間：週一至週五 9:00–17:00</li>
+        <li>發票：可開立二聯式或三聯式發票（三聯式請於訂單備註填寫統編及抬頭）</li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <details class="ft-policy">
+        <summary>退換貨說明</summary>
+        <ol>
+          <li><b>7 天內可退換：</b>商品到貨 7 天內，未使用、未壓接、包裝完整，可申請退貨或換貨。</li>
+          <li><b>寄錯或瑕疵：</b>由全勝負擔來回運費，免費更換。</li>
+          <li><b>個人因素退換</b>（如買錯尺寸）：來回運費由顧客負擔。</li>
+          <li><b>無法退換：</b>已壓接或施工使用過的管件，因壓接後變形無法再次銷售，恕無法退換；訂製品亦無法退換。</li>
+          <li><b>申請方式：</b>加 LINE <a href="https://line.me/R/ti/p/@qshp" target="_blank">@qshp</a>，提供訂單編號及退換原因，確認後告知寄回方式。</li>
+          <li><b>退款時間：</b>收到退貨並確認無誤後，7 個工作天內以匯款退款，匯費將由退款金額內扣。</li>
+        </ol>
+      </details>
+    </div>
+  </div>
+  <div class="ft-copy">© 全勝熱泵節能科技有限公司 All rights reserved.</div>
+</footer>
+<style>
+.site-footer{background:#2c3e50;color:#cbd5e0;margin-top:8px;padding:28px 16px 16px;font-size:13px;line-height:1.8;}
+.ft-inner{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.ft-title{color:#fff;font-size:16px;font-weight:700;}
+.ft-tag{color:#f6ad55;font-size:12px;margin:2px 0 10px;}
+.ft-list{list-style:none;padding:0;margin:0;}
+.ft-list small{color:#a0aec0;}
+.site-footer a{color:#fbd38d;text-decoration:none;}
+.ft-policy{background:rgba(255,255,255,.06);border-radius:8px;padding:10px 14px;}
+.ft-policy summary{color:#fff;font-weight:700;font-size:14px;cursor:pointer;}
+.ft-policy ol{padding-left:18px;margin:8px 0 0;}
+.ft-policy li{margin-bottom:6px;}
+.ft-policy b{color:#fff;}
+.ft-copy{max-width:980px;margin:18px auto 0;border-top:1px solid rgba(255,255,255,.12);padding-top:10px;font-size:11px;color:#a0aec0;text-align:center;}
+@media(max-width:600px){.ft-inner{grid-template-columns:1fr;gap:14px;}}
+</style>
+
 <script>
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzI9kNecXpvqc78_PE-Y7j4Hi1UNhFUZPRJIsXxgiESILlKQNps4H9TLdWSpjJdebSZ/exec';
 
@@ -374,7 +437,7 @@ const PRODUCTS = [
   {id:54, cat:'sp', img:'img_y1',   name:'洩壓逆止閥 5kg',              spec:'SUS304 / 6分 / 訂製款',              origPrice:280,  price:252,  unit:'個'},
   {id:55, cat:'sp', img:'img_r65s', name:'RIDGID 65S 割管刀',           spec:'不鏽鋼切管 / 附備用刀片',             origPrice:3090, price:2781, unit:'支'},
   {id:56, cat:'sp', img:'img_re635',name:'RIDGID E635 替換刀片',         spec:'一組兩片 / 適用65S',                 origPrice:790,  price:711,  unit:'組'},
-  {id:57, cat:'sp', img:'img_r35s', name:'RIDGID 35S 切管刀',           spec:'不鏽鋼切管 / X-CEL快速換刀',          origPrice:2175, price:1958, unit:'支'},
+  {id:57, cat:'sp', img:'img_r35s', name:'RIDGID 35S 切管刀',           spec:'不鏽鋼切管 / X-CEL快速換刀',          origPrice:2175, price:1958, unit:'支', soldOut:true},
   {id:58, cat:'sp', img:'img_pump1',name:'304不鏽鋼循環馬達 RS15/6GWS', spec:'熱泵專用 / 220V / 揚程6m / 附銅接頭', origPrice:4043, price:3639, unit:'台'},
   {id:59, cat:'sp', img:'img_pump2',name:'超靜音循環馬達 GPD20-6P',      spec:'220V / 100W / 附銅接頭×2',           origPrice:2835, price:2552, unit:'台'},
   {id:60, cat:'sp', img:'img_sv',   name:'5公斤洩壓安全閥',              spec:'黃銅 / 6分外牙 / AKE品牌',            origPrice:500,  price:450,  unit:'個'},
@@ -392,6 +455,8 @@ const PRODUCTS = [
 
 
 let cart = {}, qtys = {};
+function px(){try{if(window.fbq)fbq.apply(null,arguments);}catch(e){}}
+let _checkoutTracked=false;
 let selectedShipping = {id:'711', fee:60};
 let selectedPayment = 'linepay';
 PRODUCTS.forEach(p => { qtys[p.id] = 1; });
@@ -448,6 +513,7 @@ function setQty(id,val){
 function addToCart(id){
   const p=PRODUCTS.find(x=>x.id===id);
   cart[id]={...p,qty:qtys[id]||1};
+  px('track','AddToCart',{content_ids:[String(p.id)],content_name:p.name+' '+p.spec,content_type:'product',value:(p.price||0)*(qtys[id]||1),currency:'TWD'});
   document.getElementById('btn-'+id)?.classList.add('added');
   if(document.getElementById('btn-'+id)) document.getElementById('btn-'+id).textContent='✓ 已加入';
   document.getElementById('card-'+id)?.classList.add('selected');
@@ -494,6 +560,7 @@ function updateCart(){
     </div>`).join('');
   document.getElementById('totalPrice').textContent='NT$'+sub.toLocaleString();
   ctEl.classList.remove('hidden'); ofEl.classList.remove('hidden');
+  if(!_checkoutTracked){_checkoutTracked=true;px('track','InitiateCheckout',{value:sub,currency:'TWD',num_items:items.reduce((s,i)=>s+i.qty,0)});}
   updateSummary(sub);
 }
 function updateSummary(sub){
@@ -597,6 +664,7 @@ async function submitOrder(){
   try{
     await fetch('https://script.google.com/macros/s/AKfycbzI9kNecXpvqc78_PE-Y7j4Hi1UNhFUZPRJIsXxgiESILlKQNps4H9TLdWSpjJdebSZ/exec',{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
   }catch(e){}
+  px('track','Purchase',{value:total,currency:'TWD',content_ids:items.map(i=>String(i.id)),content_type:'product',num_items:items.reduce((s,i)=>s+i.qty,0)},{eventID:orderNum});
   btn.disabled=false; btn.textContent='確認送出訂單'; loading.style.display='none';
   document.getElementById('orderNumber').textContent='訂單編號：'+orderNum;
   const isCod=selectedPayment==='cod';
@@ -622,6 +690,7 @@ async function submitOrder(){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function resetOrder(){
+  _checkoutTracked=false;
   cart={};qtys={};PRODUCTS.forEach(p=>{qtys[p.id]=1;});
   ['name','phone','email','address','note'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('cartCount').textContent='0';
