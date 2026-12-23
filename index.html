@@ -152,8 +152,9 @@ src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></
 
 
 <div class="ship-strip">
+  <div class="promo-bar">🎉 年終促銷｜滿 NT$1,000 超取免運</div>
   <div class="ship-item"><div class="ship-ic">🚚</div><div><b>下單後隔天出貨</b><small>工作日・現貨商品</small></div></div>
-  <div class="ship-item"><div class="ship-ic">🏪</div><div><b>超商取貨付款</b><small>7-11・全家・萊爾富｜運費 NT$60</small></div></div>
+  <div class="ship-item"><div class="ship-ic">🏪</div><div><b>超商取貨付款</b><small>7-11・全家・萊爾富｜運費 NT$60<br><span class="promo-mini">🎉 滿 NT$1,000 免運</span></small></div></div>
   <div class="ship-item"><div class="ship-ic">📮</div><div><b>郵局掛號寄送</b><small>寄到府｜運費 NT$70</small></div></div>
   <div class="ship-note">📦 商品寄出後約 3 個工作日到貨，建議提前訂購，才不會耽誤您的工作喔！<span class="ship-fast">⚡ 如需隔日到貨，可到<a href="https://shopee.tw/z19651226" target="_blank" rel="noopener">蝦皮賣場</a>下單</span></div>
 </div>
@@ -161,6 +162,12 @@ src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></
 .ship-strip{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 12px 0;}
 .ship-item{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #f6c99a;border-radius:10px;padding:10px 12px;}
 .ship-ic{font-size:24px;line-height:1;}
+.promo-bar{grid-column:1/-1;background:linear-gradient(90deg,#e53e3e,#dd6b20);color:#fff;font-weight:800;font-size:16px;text-align:center;border-radius:10px;padding:10px 12px;letter-spacing:1px;}
+.ship-item small .promo-mini{color:#e53e3e;font-weight:700;}
+.free-hint{margin-top:10px;border-radius:8px;padding:9px 12px;font-size:13px;font-weight:700;text-align:center;}
+.free-hint.todo{background:#fff5f5;color:#c53030;border:1px dashed #fc8181;}
+.free-hint.ok{background:#f0fff4;color:#276749;border:1px solid #9ae6b4;}
+.line-ask{display:block;margin-top:12px;text-align:center;background:#06C755;color:#fff;font-weight:700;font-size:15px;border-radius:10px;padding:12px;text-decoration:none;}
 .ship-fast{display:block;margin-top:4px;font-size:13px;font-weight:600;color:#744210;}
 .ship-fast a{color:#ee4d2d;font-weight:700;text-decoration:underline;margin:0 2px;}
 .ship-note{grid-column:1/-1;background:#fff8e1;border:1.5px dashed #f6ad55;color:#975a16;border-radius:10px;padding:9px 12px;font-size:14px;font-weight:700;text-align:center;}
@@ -191,7 +198,9 @@ src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></
       <div id="cartItems"><div class="cart-empty">📭 尚未加入任何商品</div></div>
       <div id="cartTotal" class="hidden">
         <div class="cart-total"><span>小計<small style="font-size:12px;font-weight:400;color:var(--muted);">（未稅）</small></span><span class="total-price" id="totalPrice">NT$0</span></div>
+        <div id="freeHint" class="free-hint todo"></div>
       </div>
+      <a class="line-ask" href="https://lin.ee/SABg3cKO" target="_blank" rel="noopener">💬 不確定規格？LINE 詢問</a>
     </div>
   </div>
 
@@ -207,7 +216,7 @@ src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></
             到指定門市取件，約 2–4 個工作天<br>
             <span style="color:#e74c3c;font-weight:700;">⚠️ 包裹限重 10 公斤</span>
           </div>
-          <div class="opt-fee">運費 NT$60</div>
+          <div class="opt-fee">運費 NT$60｜<span style="color:#e53e3e;">年終促銷滿 NT$1,000 免運</span></div>
         </label>
         <label class="option-card" onclick="selectShipping(this,'post',70)">
           <input type="radio" name="shipping" value="post">
@@ -461,7 +470,10 @@ const PRODUCTS = [
 let cart = {}, qtys = {};
 function px(){try{if(window.fbq)fbq.apply(null,arguments);}catch(e){}}
 let _checkoutTracked=false;
-let selectedShipping = {id:'711', fee:60};
+let selectedShipping = {id:'711', fee:60, base:60};
+const FREE_SHIP=1000;
+function applyFreeShip(sub){selectedShipping.fee=(selectedShipping.id==='711'&&sub>=FREE_SHIP)?0:selectedShipping.base;}
+function updateFreeHint(sub){const h=document.getElementById('freeHint');if(!h)return;if(sub>=FREE_SHIP){h.className='free-hint ok';h.innerHTML='🎉 已達 NT$1,000，選「超商交貨便」享免運！';}else{h.className='free-hint todo';h.innerHTML='再買 NT$'+(FREE_SHIP-sub).toLocaleString()+' 即享超取免運（年終促銷）';}}
 let selectedPayment = 'linepay';
 PRODUCTS.forEach(p => { qtys[p.id] = 1; });
 
@@ -480,7 +492,7 @@ function renderProducts(cat) {
     const imgSrc = IMGS[p.img] || '';
     const priceHtml = p.price === 0
       ? '<span style="font-size:13px;color:var(--muted);">請詢價</span>'
-      : `<span style="font-size:11px;color:var(--muted);text-decoration:line-through;">NT$${p.origPrice}</span>&nbsp;<span style="background:#e74c3c;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;">9折</span><br>NT$${p.price} <span>/ ${p.unit}</span>`;
+      : `<span style="font-size:11px;color:var(--muted);text-decoration:line-through;">NT$${p.origPrice}</span>&nbsp;<span style="background:#e74c3c;color:#fff;font-size:10px;font-weight:700;border-radius:4px;padding:1px 5px;">9折</span><br>NT$${p.price} <span>/ ${p.unit}（未稅）</span>`;
     return `
     <div class="product-card ${cart[p.id] ? 'selected' : ''}" id="card-${p.id}">
       <img class="product-thumb" src="${imgSrc}" alt="${p.name}" loading="lazy">
@@ -568,6 +580,7 @@ function updateCart(){
   updateSummary(sub);
 }
 function updateSummary(sub){
+  applyFreeShip(sub); updateFreeHint(sub);
   refreshCOD(sub);
   const items=Object.values(cart);
   document.getElementById('summaryList').innerHTML=items.map(i=>
@@ -576,14 +589,14 @@ function updateSummary(sub){
       <span>${i.price?'NT$'+(i.price*i.qty).toLocaleString():'洽詢'}</span>
     </div>`).join('');
   document.getElementById('sumItems').textContent='NT$'+sub.toLocaleString();
-  document.getElementById('sumShipping').textContent='NT$'+selectedShipping.fee;
+  document.getElementById('sumShipping').textContent=selectedShipping.fee===0?'NT$0（免運）':'NT$'+selectedShipping.fee;
   const _fee=selectedShipping.fee,_tax=calcTax(sub+_fee);
   document.getElementById('sumTax').textContent='NT$'+_tax.toLocaleString();
   document.getElementById('sumTotal').textContent='NT$'+(sub+_fee+_tax).toLocaleString();
 }
 function selectShipping(el,id,fee){
   document.querySelectorAll('#shippingOptions .option-card').forEach(c=>c.classList.remove('selected'));
-  el.classList.add('selected'); selectedShipping={id,fee};
+  el.classList.add('selected'); selectedShipping={id,fee,base:fee};
   const n=document.getElementById('shippingNote');
   const ar=document.getElementById('addressRow');
   if(id==='711'){
@@ -647,6 +660,7 @@ async function submitOrder(){
   if(Object.keys(cart).length===0){alert('購物車是空的');return;}
   const items=Object.values(cart);
   const sub=items.reduce((s,i)=>s+(i.price||0)*i.qty,0);
+  applyFreeShip(sub);
   const tax=calcTax(sub+selectedShipping.fee);
   const total=sub+selectedShipping.fee+tax;
   if(selectedPayment==='cod'&&!codEligible(sub)){alert('超商貨到付款僅限「超商交貨便」且總金額 NT$10,000 以下');return;}
