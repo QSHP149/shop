@@ -239,6 +239,12 @@ src="https://www.facebook.com/tr?id=1343242420836355&ev=PageView&noscript=1"/></
           <div class="opt-desc">下單後由 LINE 傳送付款連結</div>
           <div class="opt-fee">手續費 NT$0</div>
         </label>
+        <label class="option-card" onclick="selectPayment(this,'card')">
+          <input type="radio" name="payment" value="card">
+          <div class="opt-icon">💳</div><div class="opt-name">信用卡刷卡</div>
+          <div class="opt-desc">下單後由 LINE 傳送綠界刷卡連結</div>
+          <div class="opt-fee">手續費 NT$0</div>
+        </label>
         <label class="option-card" onclick="selectPayment(this,'transfer')">
           <input type="radio" name="payment" value="transfer">
           <div class="opt-icon">🏦</div><div class="opt-name">銀行匯款</div>
@@ -641,6 +647,9 @@ function selectPayment(el,id){
   if(id==='linepay'){
     n.innerHTML='💚 <strong>LINE Pay：</strong>下單後請加 LINE <strong>@qshp</strong>，我們確認庫存後會傳送付款連結給您。';
     n.style.cssText='background:#f0fff4;border:1px solid #9ae6b4;color:#276749;border-radius:7px;padding:10px 14px;font-size:12px;margin-top:10px;line-height:1.7;';
+  } else if(id==='card'){
+    n.innerHTML='💳 <strong>信用卡刷卡：</strong>下單後請加 LINE <strong>@qshp</strong>，我們確認庫存後會傳送綠界信用卡付款連結給您。';
+    n.style.cssText='background:#ebf4ff;border:1px solid #a3bffa;color:#3c366b;border-radius:7px;padding:10px 14px;font-size:12px;margin-top:10px;line-height:1.7;';
   } else if(id==='cod'){
     n.innerHTML='📦 <strong>超商貨到付款：</strong>下單後請加 LINE <strong>@qshp</strong>，我們確認庫存後出貨，商品到店後於超商門市取貨付款。請在備註欄填寫超商品牌及門市名稱。';
     n.style.cssText='background:#fffaf0;border:1px solid #fbd38d;color:#744210;border-radius:7px;padding:10px 14px;font-size:12px;margin-top:10px;line-height:1.7;';
@@ -674,7 +683,7 @@ async function submitOrder(){
     email:document.getElementById('email').value.trim(),
     shipping:selectedShipping.id==='711'?'超商交貨便':'郵局郵寄',
     address:address||'（超商取貨）',
-    payment:selectedPayment==='linepay'?'LINE Pay':(selectedPayment==='cod'?'超商貨到付款':'銀行匯款'),
+    payment:selectedPayment==='linepay'?'LINE Pay':(selectedPayment==='card'?'信用卡刷卡（綠界連結）':(selectedPayment==='cod'?'超商貨到付款':'銀行匯款')),
     note:document.getElementById('note').value.trim(),
     items:items.map(i=>`${i.name}(${i.spec})x${i.qty} ${i.price?'NT$'+i.price*i.qty:'洽詢'}`).join(' | '),
     subtotal:'NT$'+sub+'（未稅）',tax:'NT$'+tax,shippingFee:'NT$'+selectedShipping.fee,total:'NT$'+total+'（含稅）'
@@ -690,6 +699,8 @@ async function submitOrder(){
     ?`請加 LINE <strong>@qshp</strong>，確認庫存後我們會安排出貨，商品到店後請於超商門市取貨付款。`
     :(selectedPayment==='linepay'
       ?`請加 LINE <strong>@qshp</strong>，確認庫存後我們會傳送 LINE Pay 付款連結給您。`
+      :selectedPayment==='card'
+      ?`請加 LINE <strong>@qshp</strong>，確認庫存後我們會傳送綠界信用卡付款連結給您。`
       :`請加 LINE <strong>@qshp</strong>，確認庫存後我們會提供匯款帳號給您。`);
   const shipDesc=isCod
     ?'確認庫存後隔天（工作日）出貨至您指定的超商門市，取貨時付款。'
